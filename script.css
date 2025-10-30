@@ -1,0 +1,41 @@
+document.addEventListener('DOMContentLoaded', () => {
+	const hamburger = document.getElementById('hamburger');
+	const navLinks = document.getElementById('navLinks');
+
+	if (!hamburger || !navLinks) return;
+
+	const setAria = (open) => hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+	const toggleMenu = () => {
+		const isOpen = navLinks.classList.toggle('active');
+		hamburger.classList.toggle('open', isOpen);
+		setAria(isOpen);
+	};
+
+	hamburger.addEventListener('click', toggleMenu);
+
+	hamburger.addEventListener('keydown', (e) => {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			toggleMenu();
+		}
+	});
+
+	document.querySelectorAll('.nav-links a').forEach((link) => {
+		link.addEventListener('click', () => {
+			navLinks.classList.remove('active');
+			hamburger.classList.remove('open');
+			setAria(false);
+		});
+	});
+
+	document.addEventListener('click', (e) => {
+		if (!navLinks.classList.contains('active')) return;
+		const target = e.target;
+		if (!navLinks.contains(target) && !hamburger.contains(target)) {
+			navLinks.classList.remove('active');
+			hamburger.classList.remove('open');
+			setAria(false);
+		}
+	});
+});
